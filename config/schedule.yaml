@@ -1,0 +1,94 @@
+# config/schedule.yaml
+# APScheduler cron 스케줄 정의
+# timezone: Asia/Seoul 기준
+#
+# cron 필드 순서: minute hour day_of_week (week) / day_of_month (month)
+
+jobs:
+
+  # ──────────────────────────────────────────────
+  # 일간: 평일 오전 7시
+  # ──────────────────────────────────────────────
+  daily_report:
+    id:          "daily_report"
+    description: "Layer-1 활성 에이전트 전체 일간 리포트 → 텔레그램 전송"
+    enabled:     true
+    trigger:     "cron"
+    hour:        7
+    minute:      0
+    day_of_week: "mon-fri"         # 월~금 (주말 제외)
+    misfire_grace_sec: 300         # 5분 내 재실행 허용
+    max_instances: 1
+
+  # ──────────────────────────────────────────────
+  # 주간: 일요일 자정 (월요일 00:00)
+  # → Layer-1 주간 요약 + Layer-2 Discussion Engine
+  # ──────────────────────────────────────────────
+  weekly_report:
+    id:          "weekly_report"
+    description: "전 에이전트 주간 요약 → Layer-2 토론 엔진 실행"
+    enabled:     true
+    trigger:     "cron"
+    hour:        0
+    minute:      0
+    day_of_week: "sun"
+    misfire_grace_sec: 600
+    max_instances: 1
+
+  # ──────────────────────────────────────────────
+  # 월간: 월요일 06:00 — Layer-3 Orchestrator
+  # ──────────────────────────────────────────────
+  monthly_master_report:
+    id:          "monthly_master_report"
+    description: "Layer-3 Orchestrator → 최종 종합 보고서 → 텔레그램 전송"
+    enabled:     true
+    trigger:     "cron"
+    hour:        6
+    minute:      0
+    day_of_week: "mon"
+    # 매 월 첫째 주 월요일에만 실행 — APScheduler 에서 week="1" 로 지정
+    week:        "1"
+    misfire_grace_sec: 600
+    max_instances: 1
+
+  # ──────────────────────────────────────────────
+  # 퀀트 스크리닝: 평일 16:30 (KST) — 장 마감 후
+  # KR 장마감 15:30, US 프리마켓 참고 후 발송
+  # ──────────────────────────────────────────────
+  quant_screening:
+    id:          "quant_screening"
+    description: "퀀트 스크리닝 — KR+US 전종목 6조건 필터링 → 텔레그램 발송"
+    enabled:     true
+    trigger:     "cron"
+    hour:        16
+    minute:      30
+    day_of_week: "mon-fri"
+    misfire_grace_sec: 600
+    max_instances: 1
+
+  # ──────────────────────────────────────────────
+  # 월말: 마지막 금요일 — 월간 리뷰 + 포트폴리오 전략
+  # ──────────────────────────────────────────────
+  monthly_review:
+    id:          "monthly_review"
+    description: "전 에이전트 월간 리뷰 → 포트폴리오 전략 보고서"
+    enabled:     true
+    trigger:     "cron"
+    hour:        18
+    minute:      0
+    day_of_week: "fri"
+    # last week of month — APScheduler: week="-1"
+    week:        "-1"
+    misfire_grace_sec: 3600
+    max_instances: 1
+
+# ──────────────────────────────────────────────
+# APScheduler 글로벌 설정
+# ──────────────────────────────────────────────
+scheduler:
+  timezone:             "Asia/Seoul"
+  job_store:            "memory"       # memory | redis | sqlalchemy
+  executor:             "asyncio"
+  coalesce:             true           # 밀린 작업 한 번만 실행
+  max_instances:        1
+  misfire_grace_time:   300

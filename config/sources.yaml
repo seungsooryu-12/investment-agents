@@ -1,0 +1,142 @@
+# config/sources.yaml
+# 에이전트별 데이터 소스 URL 및 설정 매핑
+# 각 에이전트의 fetcher.py 에서 이 파일을 참조한다.
+
+# ──────────────────────────────────────────────
+# 글로벌 공통 소스
+# ──────────────────────────────────────────────
+global:
+  fred_base:        "https://api.stlouisfed.org/fred"
+  alpha_vantage:    "https://www.alphavantage.co/query"
+  finnhub_base:     "https://finnhub.io/api/v1"
+  yahoo_finance:    "yfinance"                          # 라이브러리 직접 호출
+  eia_base:         "https://api.eia.gov/v2"
+  gdelt_base:       "https://api.gdeltproject.org/api/v2"
+
+# ──────────────────────────────────────────────
+# 한국 공공 데이터
+# ──────────────────────────────────────────────
+korea:
+  bok_ecos:         "https://ecos.bok.or.kr/api"        # 한국은행 ECOS
+  dart_base:        "https://opendart.fss.or.kr/api"    # OpenDART
+  krx_base:         "http://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd"
+  kosis_base:       "https://kosis.kr/openapi/Param/statisticsParameterData.do"
+  naver_finance:    "https://finance.naver.com"
+
+# ──────────────────────────────────────────────
+# semiconductor 에이전트 소스
+# ──────────────────────────────────────────────
+semiconductor:
+  tickers:
+    us:   ["NVDA", "AMD", "INTC", "QCOM", "AVGO", "AMAT", "LRCX", "KLAC", "MU", "TSM"]
+    kr:   ["005930.KS", "000660.KS", "003670.KS"]      # 삼성전자, SK하이닉스, 포스코퓨처엠
+    etf:  ["SOXX", "SMH", "SOXS"]
+  fred_series:
+    pce:           "PCE"
+    ppi:           "PPIACO"
+    industrial:    "INDPRO"
+  semionductor_billings:
+    sia_url: "https://www.semiconductors.org/resources/monthly-statistics/"
+  supply_chain:
+    phil_fed:  "https://www.philadelphiafed.org/surveys-and-data/supply-chain-stress"
+
+# ──────────────────────────────────────────────
+# fx 에이전트 소스
+# ──────────────────────────────────────────────
+fx:
+  pairs:
+    major: ["USDKRW=X", "USDJPY=X", "EURUSD=X", "GBPUSD=X", "USDCNH=X"]
+    em:    ["USDTWD=X", "USDSGD=X", "USDTHB=X"]
+    index: ["DX-Y.NYB"]                                 # DXY
+  fred_series:
+    dxy:           "DTWEXBGS"
+    usd_krw:       "DEXKOUS"
+    usd_jpy:       "DEXJPUS"
+    eur_usd:       "DEXUSEU"
+    fed_funds:     "FEDFUNDS"
+    us_10y:        "DGS10"
+    us_2y:         "DGS2"
+    tips_10y:      "DFII10"
+  bok_series:
+    krw_usd:       "036Y001"                            # 원/달러 환율
+
+# ──────────────────────────────────────────────
+# macro 에이전트 소스
+# ──────────────────────────────────────────────
+macro:
+  fred_series:
+    gdp:           "GDP"
+    cpi:           "CPIAUCSL"
+    core_cpi:      "CPILFESL"
+    pce:           "PCE"
+    core_pce:      "PCEPILFE"
+    unemployment:  "UNRATE"
+    nonfarm:       "PAYEMS"
+    fed_funds:     "FEDFUNDS"
+    us_10y:        "DGS10"
+    us_2y:         "DGS2"
+    yield_spread:  "T10Y2Y"
+    ism_mfg:       "MANEMP"
+    consumer_sent: "UMCSENT"
+  calendar:
+    fomc_url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+
+# ──────────────────────────────────────────────
+# commodities 에이전트 소스
+# ──────────────────────────────────────────────
+commodities:
+  tickers:
+    energy:    ["CL=F", "NG=F", "BZ=F"]                # WTI, 천연가스, Brent
+    metals:    ["GC=F", "SI=F", "HG=F", "PL=F"]        # 금, 은, 구리, 백금
+    grains:    ["ZC=F", "ZS=F", "ZW=F"]                # 옥수수, 대두, 밀
+  eia_series:
+    crude_stocks:  "PET.WCRSTUS1.W"
+    gasoline:      "PET.WGFSTUS1.W"
+  fred_series:
+    oil_price:     "DCOILWTICO"
+    gold_price:    "GOLDAMGBD228NLBM"
+
+# ──────────────────────────────────────────────
+# us_market 에이전트 소스
+# ──────────────────────────────────────────────
+us_market:
+  indices:   ["^GSPC", "^IXIC", "^DJI", "^RUT", "^VIX"]
+  sector_etfs:
+    technology:    "XLK"
+    healthcare:    "XLV"
+    financials:    "XLF"
+    energy:        "XLE"
+    utilities:     "XLU"
+    consumer_disc: "XLY"
+    consumer_stpl: "XLP"
+    industrials:   "XLI"
+    materials:     "XLB"
+    real_estate:   "XLRE"
+    comm_services: "XLC"
+  fear_greed:
+    url: "https://fear-and-greed-index.p.rapidapi.com/v1/fgi"
+
+# ──────────────────────────────────────────────
+# krx 에이전트 소스
+# ──────────────────────────────────────────────
+krx:
+  indices:
+    kospi:     "1001"
+    kosdaq:    "2001"
+    kospi200:  "1028"
+  foreign_net:
+    krx_url: "http://data.krx.co.kr/comm/bldAttendant/getJsonData.cmd"
+  bok_series:
+    call_rate:  "722Y001"
+    kospi_idx:  "802Y001"
+
+# ──────────────────────────────────────────────
+# geopolitics 에이전트 소스
+# ──────────────────────────────────────────────
+geopolitics:
+  gdelt:
+    tone_query_url: "https://api.gdeltproject.org/api/v2/summary/summary"
+  rss_feeds:
+    reuters:   "https://feeds.reuters.com/reuters/worldNews"
+    ft:        "https://www.ft.com/world?format=rss"
+    bloomberg: "https://feeds.bloomberg.com/markets/news.rss"

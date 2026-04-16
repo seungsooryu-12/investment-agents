@@ -1,0 +1,80 @@
+🔬 반도체 데일리 브리핑
+2026.04.09 | AI Agent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 글로벌 반도체 스냅샷
+──────────────────────────
+
+🔴 SOX 8,510.9 (+6.3%) | MA5 +6.2% MA20 +9.4%
+
+🌐 글로벌 주요 업체
+  🔴 Intel $58.95 (+11.4%)
+  🔴 Lam Research $246.49 (+9.9%)
+  🔴 Applied Materials $385.72 (+8.9%)
+  🔴 ASML $1,421.05 (+8.8%)
+  🔴 KLA Corp $1,672.34 (+8.0%)
+  🔴 Micron $406.73 (+7.7%)
+  🔴 ON Semi $68.38 (+7.2%)
+  🔴 TSMC $365.90 (+6.0%)
+  🔴 Broadcom $350.63 (+5.0%)
+  🔴 AMD $231.82 (+4.6%)
+  🔴 Marvell $114.45 (+4.6%)
+  🔴 Texas Instruments $208.90 (+4.6%)
+  🔴 Qualcomm $127.51 (+2.8%)
+  🔴 NVIDIA $182.08 (+2.2%)
+
+💱 매크로
+  USD/KRW 1,480.9 (-1.2%)
+  WTI $99.35 (+5.2%)
+  미국 10Y 금리 4.29% (-1.20%p)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠ 국내 시세 미수집 (네트워크 확인)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 학계/산업 동향
+──────────────────────────
+수집 16건 중 관련 16건
+🔑 트렌드: semiconductor(5), memory(5), chip(3), dram(2), defect(2)
+
+────────────────────
+📄 Fock State Generation and SWAP using a Rabi-Driven Qubit
+  출처: arXiv | 2026-04-08
+  저자: Natan Karaev, Eliya Blumenthal, Shay Hacohen-Gourgy
+  관련성: ⭐⭐ (30점)
+
+  키워드: quantum computing, qubit
+  요약: The deterministic generation and SWAP of Fock states in isolated high-Q modes form a core foundation for architectures in bosonic quantum computing. C...
+  🔗 https://arxiv.org/abs/2604.07235v1
+────────────────────
+📄 Early HBM4 Validation Points The Way For Next Generation AI And HPC Systems
+  출처: Semiconductor Engineering | 2026-04-09
+  저자: Brett Murdock
+  관련성: ⭐⭐ (27점)
+
+  키워드: hbm4, semiconductor
+  요약: First silicon alone is no longer sufficient to establish readiness for next-generation designs.
+The post Early HBM4 Validation Points The Way For Next...
+  🔗 https://semiengineering.com/early-hbm4-validation-points-the-way-for-next-generation-ai-and-hpc-systems/
+────────────────────
+📄 DRAM’s Whac‑A‑Mole Security Crisis
+  출처: Semiconductor Engineering | 2026-04-09
+  저자: Bryon Moyer
+  관련성: ⭐⭐ (27점)
+
+  관련 종목: SK하이닉스, 삼성전자
+
+  키워드: dram, semiconductor
+  요약: New refresh commands chase Rowhammer and Rowpress, but a permanent fix remains years away.
+The post DRAM’s Whac‑A‑Mole Security Crisis appeared first...
+  🔗 https://semiengineering.com/drams-whac-a-mole-security-crisis/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💬 시장 요약
+강세: 
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ Semiconductor AI Agent

@@ -1,0 +1,94 @@
+🔬 반도체 데일리 브리핑
+2026.04.10 | AI Agent
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 글로벌 반도체 스냅샷
+──────────────────────────
+
+🔴 SOX 8,689.5 (+2.1%) | MA5 +6.1% MA20 +11.1%
+
+🌐 글로벌 주요 업체
+  🔴 Lam Research $258.76 (+5.0%)
+  🔴 Marvell $119.93 (+4.8%)
+  🔴 Intel $61.72 (+4.7%)
+  🔴 Micron $421.51 (+3.6%)
+  🔴 KLA Corp $1,727.26 (+3.3%)
+  🔴 Applied Materials $397.81 (+3.1%)
+  🔴 Texas Instruments $214.98 (+2.9%)
+  🔴 AMD $236.64 (+2.1%)
+  🟢 ASML $1,448.64 (+1.9%)
+  🟢 Broadcom $354.91 (+1.2%)
+  🟢 NVIDIA $183.91 (+1.0%)
+  🟢 Qualcomm $127.75 (+0.2%)
+  🟢 ON Semi $68.49 (+0.2%)
+  ⚪ TSMC $365.49 (-0.1%)
+
+💱 매크로
+  USD/KRW 1,478.2 (+0.0%)
+  WTI $98.68 (+4.5%)
+  미국 10Y 금리 4.29% (+0.05%p)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠ 국내 시세 미수집 (네트워크 확인)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 학계/산업 동향
+──────────────────────────
+수집 20건 중 관련 20건
+🔑 트렌드: memory(6), semiconductor(5), dram(3), scaling(3), ddr5(3)
+
+────────────────────
+📄 A Full-Stack Performance Evaluation Infrastructure for 3D-DRAM-based LLM Accelerators
+  출처: arXiv | 2026-04-09
+  저자: Cong Li, Chenhao Xue, Yi Ren 외 11명
+  관련성: ⭐⭐ (39점)
+
+  관련 종목: SK하이닉스, 삼성전자
+
+  키워드: dram, memory
+  요약: Large language models (LLMs) exhibit memory-intensive behavior during decoding, making it a key bottleneck in LLM inference. To accelerate decoding ex...
+  🔗 https://arxiv.org/abs/2604.08044v1
+────────────────────
+📄 Early HBM4 Validation Points The Way For Next Generation AI And HPC Systems
+  출처: Semiconductor Engineering | 2026-04-09
+  저자: Brett Murdock
+  관련성: ⭐⭐ (27점)
+
+  키워드: hbm4, semiconductor
+  요약: First silicon alone is no longer sufficient to establish readiness for next-generation designs.
+The post Early HBM4 Validation Points The Way For Next...
+  🔗 https://semiengineering.com/early-hbm4-validation-points-the-way-for-next-generation-ai-and-hpc-systems/
+────────────────────
+📄 DRAM’s Whac‑A‑Mole Security Crisis
+  출처: Semiconductor Engineering | 2026-04-09
+  저자: Bryon Moyer
+  관련성: ⭐⭐ (27점)
+
+  관련 종목: SK하이닉스, 삼성전자
+
+  키워드: dram, semiconductor
+  요약: New refresh commands chase Rowhammer and Rowpress, but a permanent fix remains years away.
+The post DRAM’s Whac‑A‑Mole Security Crisis appeared first...
+  🔗 https://semiengineering.com/drams-whac-a-mole-security-crisis/
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+💬 AI 코멘터리
+──────────────────────────
+
+SOX 지수가 +2.1% 상승하며 MA20 대비 +11.1%의 강세를 보였다. 장비주 중심의 상승세가 두드러졌는데, Lam Research(+5.0%), Marvell(+4.8%), Intel(+4.7%) 등이 강세를 보인 반면 TSMC는 소폭 하락(-0.1%)했다. 메모리 섹터에서는 Micron이 +3.6% 상승하며 HBM4 관련 기술 발전과 3D-DRAM 가속기 연구 동향이 주목받고 있다.
+
+🎯 오늘의 관전 포인트
+  1. Intel EMIB-T 패키징 기술의 올해 양산 계획과 TSMC CoWoS 캐파 제약 상황에서의 경쟁 구도 변화
+  2. HBM4 초기 검증 단계 진입과 차세대 AI/HPC 시스템 요구사항 대응 현황
+
+📊 테마 인사이트
+장비주 강세는 Intel의 AI 제조 스케일링 전략과 연결되어 보인다. 특히 결함 이미지에서 다이 예측까지의 AI 활용 확대가 장비 업그레이드 수요를 견인할 가능성이 높다. 메모리 섹터에서는 3D-DRAM 기반 LLM 가속기 연구와 HBM4 검증이 동시 진행되면서, 고대역폭 메모리의 차세대 전환점이 가시화되고 있다. Intel EMIB-T vs TSMC CoWoS 경쟁에서는 제한된 CoWoS 캐파시티 상황이 Intel에게 기회 요인으로 작용할 전망이다.
+
+⚠️ 리스크
+DRAM 보안 취약점(Rowhammer, Rowpress) 이슈가 지속되고 있어 근본적 해결책 마련까지 수년이 소요될 가능성이 있다.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+⚡ Semiconductor AI Agent

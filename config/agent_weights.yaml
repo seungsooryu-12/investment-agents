@@ -1,0 +1,153 @@
+# config/agent_weights.yaml
+# Layer-2 토론 시 에이전트 신뢰 가중치
+#
+# weight      : 최종 종합 시 반영 비중 (합계가 1.0 이 되도록 정규화됨)
+# expertise[] : 해당 에이전트가 전문으로 판단하는 자산 클래스 / 섹터
+# veto_topics : 이 주제에 대해서는 거부권(veto) 행사 가능 여부
+#
+# 가중치 변경 시 합계 정규화는 consensus.py 에서 자동 처리.
+
+agents:
+
+  semiconductor:
+    weight: 1.4
+    expertise:
+      - technology
+      - semiconductors
+      - supply_chain
+      - korea_equity
+      - taiwan_equity
+    veto_topics:
+      - semiconductor_capex
+      - memory_pricing
+
+  fx:
+    weight: 1.3
+    expertise:
+      - currencies
+      - interest_rates
+      - carry_trade
+      - emerging_markets_fx
+    veto_topics:
+      - usd_krw
+      - dollar_index
+
+  macro:
+    weight: 1.5
+    expertise:
+      - monetary_policy
+      - fiscal_policy
+      - inflation
+      - gdp_growth
+      - yield_curve
+    veto_topics:
+      - fed_policy
+      - recession_probability
+
+  commodities:
+    weight: 1.2
+    expertise:
+      - energy
+      - metals
+      - agriculture
+      - inflation_hedge
+    veto_topics:
+      - crude_oil
+      - gold
+
+  biotech:
+    weight: 1.0
+    expertise:
+      - healthcare
+      - pharmaceuticals
+      - fda_pipeline
+      - genomics
+    veto_topics:
+      - fda_decisions
+
+  us_market:
+    weight: 1.4
+    expertise:
+      - us_equity
+      - sector_rotation
+      - market_breadth
+      - sentiment
+    veto_topics:
+      - sp500_outlook
+      - vix_regime
+
+  krx:
+    weight: 1.3
+    expertise:
+      - korea_equity
+      - kospi
+      - kosdaq
+      - foreign_flow
+    veto_topics:
+      - kospi_outlook
+      - foreign_net_buy
+
+  quant:
+    weight: 1.2
+    expertise:
+      - factor_investing
+      - momentum
+      - value
+      - statistical_signals
+    veto_topics:
+      - quant_signals
+      - factor_exposure
+
+  industrials:
+    weight: 0.9
+    expertise:
+      - defense
+      - aerospace
+      - shipbuilding
+      - construction
+    veto_topics: []
+
+  financials:
+    weight: 1.0
+    expertise:
+      - banking
+      - insurance
+      - fintech
+      - credit_markets
+    veto_topics:
+      - credit_spreads
+
+  consumer:
+    weight: 0.9
+    expertise:
+      - discretionary
+      - staples
+      - retail
+      - e_commerce
+    veto_topics: []
+
+  geopolitics:
+    weight: 1.1
+    expertise:
+      - geopolitical_risk
+      - trade_policy
+      - sanctions
+      - taiwan_strait
+      - korea_risk
+    veto_topics:
+      - tail_risk_events
+
+# ──────────────────────────────────────────────
+# 토론 메타 설정
+# ──────────────────────────────────────────────
+discussion:
+  # 가중치 적용 방식: "linear" | "softmax"
+  aggregation_method: "softmax"
+  softmax_temperature: 2.0         # 높을수록 가중치 균등화
+
+  # 컨센서스 임계값
+  consensus_threshold: 0.6         # 이 이상이면 컨센서스 성립으로 판단
+  strong_consensus:    0.8         # 강한 컨센서스
+
+  # Bull/Bear 최소 차이 — 이 이하면 Neutral 처리
+  sentiment_deadband:  0.05

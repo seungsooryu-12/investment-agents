@@ -1,0 +1,140 @@
+# config/settings.yaml
+# 에이전트 on/off 및 글로벌 실행 설정
+# enabled: true/false 로만 에이전트 활성화 여부를 제어한다.
+
+system:
+  name: "InvestmentAgents"
+  version: "1.0.0"
+  timezone: "Asia/Seoul"
+  log_level: "INFO"            # DEBUG | INFO | WARNING | ERROR
+
+# ──────────────────────────────────────────────
+# Claude API 설정
+# ──────────────────────────────────────────────
+claude:
+  default_model: "claude-opus-4-5"
+  max_tokens: 8192
+  temperature: 0.3
+  max_retries: 3
+  rate_limit_sleep_sec: 60     # Rate Limit 발생 시 대기 시간
+
+# ──────────────────────────────────────────────
+# 텔레그램 설정
+# ──────────────────────────────────────────────
+telegram:
+  enabled: true
+  message_delay_sec: 0.5       # 배치 발송 시 메시지 간 간격
+
+# ──────────────────────────────────────────────
+# Layer-1 에이전트 활성화 설정
+# ──────────────────────────────────────────────
+agents:
+
+  semiconductor:
+    enabled: true
+    description: "반도체 섹터 — NVIDIA, TSMC, 삼성전자, SK하이닉스, 공급망"
+    report_types: [daily, weekly, monthly]
+    priority: 1                # 낮을수록 먼저 실행
+
+  fx:
+    enabled: true
+    description: "외환 — USD/KRW, USD/JPY, EUR/USD, DXY"
+    report_types: [daily, weekly, monthly]
+    priority: 1
+
+  macro:
+    enabled: true
+    description: "거시경제 — 금리/중앙은행, 인플레이션/GDP, 고용/소비, 글로벌 PMI/무역 (FRED + BOK ECOS)"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+  commodities:
+    enabled: true
+    description: "원자재 — WTI, 천연가스, 금, 구리, 농산물, 전략광물(텅스텐·리튬·희토류)"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+  biotech:
+    enabled: false
+    description: "바이오/헬스케어 — FDA 승인, 임상, 빅파마"
+    report_types: [weekly, monthly]
+    priority: 3
+
+  us_market:
+    enabled: true
+    description: "미국 주식시장 — S&P500, NASDAQ, 섹터 로테이션 (yfinance + FRED)"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+  krx:
+    enabled: false
+    description: "한국 주식시장 — KOSPI, KOSDAQ, 외국인 수급"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+  quant:
+    enabled: true
+    description: "퀀트 스크리닝 — 멀티 전략 일간 스크리닝 (국내 시총 1조↑, KIS Open API)"
+    report_types: [daily]
+    priority: 2
+    strategies:
+      S1:
+        enabled: true
+        name: "모멘텀 돌파 전략"
+        description: "60봉저점+100% | 52주최고거래량 | 20봉추세 | 신고가근접 | 모멘텀가속 | 시총1조↑"
+      # S2:
+      #   enabled: false
+      #   name: "전략2 (미정)"
+      # S3:
+      #   enabled: false
+      #   name: "전략3 (미정)"
+
+  industrials:
+    enabled: true
+    description: "산업재 — 방산(K-방산 수출), 조선(LNG선 사이클), 우주·항공, 산업기계, 철강·소재, 원전·에너지인프라 6개 테마"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+  financials:
+    enabled: false
+    description: "금융 — 은행, 보험, VC/PE, 핀테크"
+    report_types: [weekly, monthly]
+    priority: 3
+
+  consumer:
+    enabled: false
+    description: "소비재 — 필수/재량 소비재, 리테일, e커머스"
+    report_types: [weekly, monthly]
+    priority: 3
+
+  geopolitics:
+    enabled: true
+    description: "지정학 — 미중관계, 대만, 중동, 한반도, 러시아·우크라이나 (GDELT + RSS + yfinance)"
+    report_types: [daily, weekly, monthly]
+    priority: 2
+
+# ──────────────────────────────────────────────
+# Layer-2 Discussion Engine 설정
+# ──────────────────────────────────────────────
+layer2:
+  enabled: true
+  min_agents_required: 2       # 토론 최소 참여 에이전트 수
+  debate_rounds: 2             # Bull/Bear 논쟁 라운드 수
+  consensus_temperature: 0.2  # 합의 단계 낮은 온도
+
+# ──────────────────────────────────────────────
+# Layer-3 Orchestrator 설정
+# ──────────────────────────────────────────────
+layer3:
+  enabled: true
+  report_max_tokens: 16000
+  include_charts: false        # 차트 첨부 여부 (미구현)
+
+# ──────────────────────────────────────────────
+# 출력 설정
+# ──────────────────────────────────────────────
+outputs:
+  keep_days: 90                # 일간 리포트 보관 기간 (일)
+  keep_weeks: 52               # 주간 리포트 보관 기간 (주)
+  keep_months: 24              # 월간 리포트 보관 기간 (월)
+  compress_old: true           # 오래된 파일 gzip 압축
