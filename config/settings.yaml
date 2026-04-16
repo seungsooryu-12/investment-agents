@@ -67,10 +67,21 @@ agents:
     priority: 2
 
   krx:
-    enabled: false
-    description: "한국 주식시장 — KOSPI, KOSDAQ, 외국인 수급"
-    report_types: [daily, weekly, monthly]
+    enabled: true
+    description: "한국 주식시장 — KRX 7-Factor 스크리너 (KIS API, 시총 5천억↑)"
+    report_types: [daily]
     priority: 2
+    screener:
+      min_market_cap_krw: 500_000_000_000   # 5천억 원
+      lookback_days: 260                     # 52주 + 여유 버퍼
+      conditions:
+        C1: "50봉 저점 대비 +50% 이상"
+        C2: "50봉 내 역대 최고 거래량 갱신 1회 이상"
+        C3: "현재 종가 > 20봉전 종가"
+        C4: "52주 신고가 대비 현재가 -10% ~ 0%"
+        C5: "현재 등락률 > 60봉전 등락률"
+        C6: "시가총액 5천억 이상"
+        C7: "종가 > 10일 이동평균(MA10)"
 
   quant:
     enabled: true
