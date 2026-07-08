@@ -740,11 +740,14 @@ async def collect_kr_data(
             return {}
         logger.info(f"기준 영업일: {trading_day}")
 
-        # ── 유니버스 수집 (FinanceDataReader -- 전종목 시총 1회 수집) ──
+        # ── 유니버스 수집 (FinanceDataReader → KIS API 폴백) ──
         loop     = asyncio.get_event_loop()
         universe = await loop.run_in_executor(
             None, _get_kr_universe_from_fdr, min_cap_krw
         )
+        if not universe:
+            logger.warning("fdr 유니버스 수집 실패 → KIS API(FHPST01710000) 폴백")
+            universe = await fetch_kr_universe_kis(client, token, min_cap_krw)
         if not universe:
             logger.error("KR 유니버스 수집 실패")
             return {}
