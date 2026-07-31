@@ -59,6 +59,12 @@ def get_agent_registry() -> dict:
         logger.warning(f"quant 에이전트 로드 실패: {e}")
 
     try:
+        from layer1_agents.krx.agent import KRXAgent
+        registry["krx"] = KRXAgent
+    except ImportError as e:
+        logger.warning(f"krx 에이전트 로드 실패: {e}")
+
+    try:
         from layer1_agents.macro.agent import MacroAgent
         registry["macro"] = MacroAgent
     except ImportError as e:
